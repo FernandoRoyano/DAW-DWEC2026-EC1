@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DeporteConnect</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header><div><h1>DeporteConnect</h1><p>Inscripción deportiva municipal</p></div><button id="tema" type="button">Cambiar tema</button></header>
+<main>
+    <ol class="progreso"><li id="indicador-1" aria-current="step">1. Participante</li><li id="indicador-2">2. Actividad</li><li id="indicador-3">3. Revisión</li></ol>
+    <div id="resumen-errores" role="alert" tabindex="-1" hidden></div>
+    <form id="inscripcion" novalidate>
+        <fieldset class="paso" data-paso="1"><legend>Datos del participante</legend>
+<div class="field">
+    <label for="nombre">Nombre completo</label>
+    <input id="nombre" name="nombre" type="text" required minlength="3" maxlength="80" aria-describedby="nombre-error">
+    <small class="error" id="nombre-error"></small>
+</div>
+<div class="field">
+    <label for="correo">Correo electrónico</label>
+    <input id="correo" name="correo" type="email" required aria-describedby="correo-error">
+    <small class="error" id="correo-error"></small>
+</div>
+<div class="field">
+    <label for="edad">Edad</label>
+    <input id="edad" name="edad" type="number" required min="16" max="80" aria-describedby="edad-error">
+    <small class="error" id="edad-error"></small>
+</div>
+<div class="field">
+    <label for="telefono">Teléfono</label>
+    <input id="telefono" name="telefono" type="tel" required aria-describedby="telefono-error">
+    <small class="error" id="telefono-error"></small>
+</div>
+<div class="field">
+    <label for="clave">Contraseña</label>
+    <input id="clave" name="clave" type="password" required minlength="8" aria-describedby="clave-error">
+    <small class="error" id="clave-error"></small>
+</div>
+<div class="field">
+    <label for="clave2">Repetir contraseña</label>
+    <input id="clave2" name="clave2" type="password" required aria-describedby="clave2-error">
+    <small class="error" id="clave2-error"></small>
+</div>
+        </fieldset>
+        <fieldset class="paso" data-paso="2" hidden><legend>Actividad deportiva</legend>
+<div class="field"><label for="centro">Centro deportivo</label>
+<select id="centro" name="centro" required  aria-describedby="centro-error">
+<option value="">Selecciona un centro</option>
+<option value="norte">Centro Norte</option>
+<option value="sur">Centro Sur</option>
+<option value="este">Centro Este</option>
+</select><small class="error" id="centro-error"></small></div>
+<div class="field"><label for="actividad">Actividad</label>
+<select id="actividad" name="actividad" required disabled aria-describedby="actividad-error">
+<option value="">Elige primero un centro</option>
+</select><small class="error" id="actividad-error"></small></div>
+<div class="field"><label for="nivel">Nivel</label>
+<select id="nivel" name="nivel" required  aria-describedby="nivel-error">
+<option value="">Selecciona un nivel</option>
+<option value="iniciacion">Iniciación</option>
+<option value="intermedio">Intermedio</option>
+<option value="avanzado">Avanzado</option>
+</select><small class="error" id="nivel-error"></small></div>
+<div class="field">
+    <label for="cp">Código postal</label>
+    <input id="cp" name="cp" type="text" required maxlength="5" inputmode="numeric" aria-describedby="cp-error">
+    <small class="error" id="cp-error"></small>
+</div>
+<div class="field">
+    <label for="inicio">Fecha de inicio</label>
+    <input id="inicio" name="inicio" type="date" required aria-describedby="inicio-error">
+    <small class="error" id="inicio-error"></small>
+</div>
+<fieldset><legend>Turno preferido</legend>
+    <label><input id="manana" type="radio" name="turno" value="manana" required aria-describedby="turno-error"> Mañana</label>
+    <label><input id="tarde" type="radio" name="turno" value="tarde" aria-describedby="turno-error"> Tarde</label>
+    <small class="error" id="turno-error"></small>
+</fieldset>
+<div class="field">
+    <label for="documento">Documento opcional (PDF o PNG, máximo 1 MiB)</label>
+    <input id="documento" name="documento" type="file" accept=".pdf,.png" aria-describedby="documento-error">
+    <small class="error" id="documento-error"></small>
+</div>
+<p id="archivo-info" role="status"></p>
+<div class="field"><label for="comentarios">Observaciones</label><textarea id="comentarios" name="comentarios" maxlength="200" aria-describedby="comentarios-error"></textarea><small id="comentarios-error" class="error"></small></div>
+<div class="field"><label><input id="acepta" name="acepta" type="checkbox" required aria-describedby="acepta-error"> Acepto las condiciones</label><small id="acepta-error" class="error"></small></div>
+<div class="field"><label><input id="novedades" name="novedades" type="checkbox"> Deseo recibir novedades</label></div>
+        </fieldset>
+        <fieldset class="paso" data-paso="3" hidden><legend>Revisión de la inscripción</legend><div id="revision" class="revision"></div></fieldset>
+        <div class="acciones"><button id="anterior" type="button" hidden>Anterior</button><button id="siguiente" type="button">Siguiente</button><button id="enviar" type="submit" hidden>Enviar inscripción</button></div>
+        <p id="estado" role="status"></p>
+    </form>
+    <aside><h2>Borrador y preferencias</h2><div class="acciones"><button id="guardar" type="button">Guardar</button><button id="recuperar" type="button">Recuperar</button><button id="borrar" type="button">Borrar borrador</button><button id="reiniciar" type="button">Reiniciar</button></div><p id="almacenamiento" role="status"></p></aside>
+</main>
+<footer>Proyecto de evaluación · Desarrollo web en entorno cliente</footer>
+</body>
+</html>
