@@ -26,3 +26,6 @@ body.dark form, body.dark aside { background: #233d35; }
 body.dark .error { color: #ffb4b4; }
 body.dark a { color: #b7e7ff; }
 footer { text-align: center; padding: 1rem; }
+.en-foco > label:first-child, .en-foco > legend { text-decoration: underline; }
+#quitar { margin-bottom: 1rem; }
+#archivo-info, #resumen-errores { overflow-wrap: anywhere; }
